@@ -1,3 +1,5 @@
+/* eslint-disable react/prop-types */
+
 import { motion } from "framer-motion"; 
 import emailjs from '@emailjs/browser';
 
@@ -7,39 +9,43 @@ import envelope from '../assets/envelope.svg';
 import github from '../assets/github.svg';
 import linkedin from '../assets/linkedin.svg';
 import scroll from '../assets/scroll.png';
-import resume from '../document/resume.pdf';
+import resume from '../document/nuttida_naulnooch_resume_2026.pdf';
 import { useRef } from "react";
 
 
-const Section = (props) => {
-    const { children } =props;    
 
-    return (
-    <motion.section 
-    initial={{
-        opacity: 0,
-        y: 50,
-    }}
-    whileInView={{
+
+const Section = ({ children }) => {
+  return (
+    <motion.section
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{
         opacity: 1,
         y: 0,
-        transition: {
-            duration: 1,
-            delay: 0.6,
-        }
-    }}
-    className={`w-screen h-screen p-8 max-w-screen-2xl mx-auto flex flex-col justify-center items-center`}>
-        { children }
+        transition: { duration: 1, delay: 0.6 },
+      }}
+      className="
+        w-screen
+        min-h-[100svh]
+        px-6
+        py-20
+        flex
+        items-center
+        justify-center
+      "
+    >
+      {children}
     </motion.section>
-    )
-}
+  );
+};
+
 
 export const Interface = () => {
 
     const form = useRef();
 
     return (
-        <div className="flex flex-col items-center overflow-hidden">
+        <div className="flex flex-col items-center overflow-hidden ">
         <HomeSection/>
         <AboutSection/>
         <ProjectSection/>
@@ -53,7 +59,14 @@ const HomeSection = () => {
 
     return (
         <Section>
-            <div className="flex flex-col items-start gap-8 py-8 px-12 bg-[#fffaf700] shadow-lg backdrop-blur-md rounded-2xl">
+            <div className="
+  flex flex-col gap-6
+  p-6 md:p-12
+  bg-[#fffaf71e]
+  backdrop-blur-md
+  rounded-3xl
+  max-w-[90%] md:max-w-[720px]
+">
                 <motion.h1 
                     initial={{
                         opacity: 0,
@@ -84,7 +97,8 @@ const HomeSection = () => {
                     }
                     }}
                     className="head_text text-2xl md:text-5xl font-bold"
-                    >I'm Nuttida Nualnooch
+                    >
+                        I&apos;m Nuttida Nualnooch
                     </motion.span>
                     <motion.span
                         initial={{
@@ -115,12 +129,24 @@ const HomeSection = () => {
 const AboutSection = () => {
 
     return (
-        <Section className="relative">
-            <div className="flex flex-col w-1/2 absolute mr-6 md:mr-24 right-0 items-start gap-6 p-6 rounded-lg bg-[#fffaf71e] backdrop-blur-md" >
+        <Section className="relative ">
+            <div className="
+  flex flex-col gap-6 p-6
+  w-2/3 max-w-[90%] md:max-w-[720px]
+  bg-[#fffaf71e] backdrop-blur-md rounded-3xl
+  translate-x-[40px]
+  md:translate-x-[80px]
+  lg:translate-x-[100px]
+">
                 <h1 className="head_text uppercase text-2xl md:text-5xl font-semibold">About</h1>
                 <span className="body text-xs md:text-base leading-4 md:leading-8 tracking-wider font-normal text-justify">
-                    Hi, my name is Nuttida Nualnooch, a junior front-end developer who passionate about bringing concepts to life and improving user experience through website building. <br/>
-                    <br/> Thank you for taking the time to get to know me and my passion for creating.
+                   Hi, I am a Front-End Developer with 2 years experience building web applications using Javascript and TypeScript.
+                   <br/>
+                   <br/>
+                   I am a self-motivated, disciplined, and hardworking individual who enjoys learning and collaborating in team environments.
+                   <br/> 
+                   <br/> 
+                   Thank you for taking the time to get to know me and my passion for creating.
                 </span>                
                 
                 <a href={resume} target="_blank" rel="noopener noreferrer">
@@ -159,11 +185,11 @@ const ContactSection = ({ form }) => {
 
     return (
         <Section>
-            <div className="flex flex-col flex-wrap md:flex-row px-6 md:px-24 justify-between gap-4 w-full md:mt-0 mt-4">
+            <div className="flex flex-col flex-wrap md:flex-row px-6  justify-between gap-4 w-full md:mt-0 mt-4 max-w-[640px] md:max-w-[1024px]">
                 {/* LEFT SIDE */}
                 <div className="flex flex-col gap-4 md:gap-12 flex-1 justify-start items-start">
                     <div>
-                        <h2 className="head_text tracking-wider text-fill-transparent text-stroke-black text-stroke font-semibold text-3xl md:text-6xl">Let's</h2>
+                        <h2 className="head_text tracking-wider text-fill-transparent text-stroke-black text-stroke font-semibold text-3xl md:text-6xl">Let&apos;s</h2>
                         <h2 className="head_text font-semibold tracking-wider text-3xl md:text-6xl">Connect</h2>
                     </div>
 
@@ -189,7 +215,7 @@ const ContactSection = ({ form }) => {
                 </div>
 
                 {/* RIGHT SIDE */}
-                <div className="flex flex-1 w-full h-full justify-center bg-[#ffffff4b] backdrop-blur-sm rounded-lg mt-4">  
+                <div className="flex flex-1 w-full h-full justify-center bg-[#ffffff4b] backdrop-blur-sm rounded-3xl mt-4">  
                                  
                     <form ref={form} className="w-full p-8" onSubmit={sendEmail}> 
 

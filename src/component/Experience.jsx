@@ -1,4 +1,6 @@
-import { Float, OrbitControls } from "@react-three/drei"
+/* eslint-disable react/prop-types */
+/* eslint-disable react/no-unknown-property */
+import { Float } from "@react-three/drei"
 import { motion } from "framer-motion-3d"
 
 import { Avatar } from "./Raw"
@@ -6,42 +8,61 @@ import { Flower } from "./Flower"
 import { Cloud } from "./Cloud"
 import { Star } from "./Star"
 import { useThree } from "@react-three/fiber"
-import { Leva, useControls } from "leva"
+import { Leva } from "leva"
 
 export const Experience = (props) => {
 
     const { section } = props;
     const { viewport } = useThree();
 
-    const isMobile = window.innerWidth < 768;
-    const responsiveRatio = viewport.width / 18;
 
-    const {animation} = useControls({
-        animation: {
-        value: "Floating",
-        options: ["Floating", "Waving", "Hello"],
-        }
-      });
+    const width = viewport.width;
 
-    // Define values for section and responsive mobile version
-    let avatarPositionY = -2; // Default Y position
-    let avatarPositionX = 4.2; // Default X position
+const isMobile = width < 6;
+const isTablet = width >= 6 && width < 9;
 
-    if (section === 1) {
-        avatarPositionY = -viewport.height - 2;
-        avatarPositionX = -4.2;
-    }
+    let avatarPositionX = 0;
+let avatarPositionY = 0;
+let avatarScale = 1.05;
 
-    if (isMobile && section === 0) {
-        avatarPositionY = -4.2;
-        avatarPositionX = responsiveRatio + 1.2;
-    }
+/* ---------- HOME ---------- */
+if (section === 0) {
+  if (isMobile) {
+    avatarPositionX = viewport.width / 2 - 0.8;
+    avatarPositionY = -viewport.height / 2 + 1.2;
+    avatarScale = 0.65;
+  } else if (isTablet) {
+    avatarPositionX = viewport.width / 2 - 1.2;
+    avatarPositionY = -viewport.height / 2 + 1.4;
+    avatarScale = 0.9;
+  } else {
+    avatarPositionX = viewport.width / 2 - 2.8;
+    avatarPositionY = -4;
+    avatarScale = 1.05;
+  }
+}
 
-    if (isMobile && section === 1) {
-        // Adjust values for mobile
-        avatarPositionY = -viewport.height - 2; 
-        avatarPositionX = (responsiveRatio * 0.125) - 0.8; 
-    }
+/* ---------- ABOUT ---------- */
+if (section === 1) {
+  const baseY = -viewport.height - viewport.height / 2 + 1.5;
+
+  if (isMobile) {
+    avatarPositionX = -viewport.width / 2 + 0.6;
+    avatarPositionY = baseY;
+    avatarScale = 0.7;
+  } else if (isTablet) {
+    avatarPositionX = -viewport.width / 2 + 1.2;
+    avatarPositionY = baseY;
+    avatarScale = 0.85;
+  } else {
+    avatarPositionX = -viewport.width / 2 + 3.2;
+    avatarPositionY = baseY;
+    avatarScale = 1.05;
+  }
+}
+
+
+
 
     return (
         <>
@@ -49,10 +70,10 @@ export const Experience = (props) => {
             <ambientLight color={0xFFE9D0} intensity={1.5}/>  
             <directionalLight position={[2, 5, 3]} intensity={2} color={0xFFE9D0}/>
             <group> 
-            <motion.group 
+            {/* <motion.group 
                 initial={{scale:0, opacity: 0}}
                 animate={{
-                    scaleX: isMobile && section === 1  ? 0.8 : 1.05,
+                    scaleX: isMobile && section === 1  ? 0.8 :  1.05,
                     scaleY: isMobile && section === 1  ? 0.8 : 1.05,
                     scaleZ: isMobile && section === 1  ? 0.8 : 1.05,
                     opacity:1, 
@@ -66,7 +87,21 @@ export const Experience = (props) => {
                 }}
             >
                 <Avatar animation={section === 0 ? "Floating" : "Hello"}/>
-            </motion.group> 
+            </motion.group>  */}
+            <motion.group
+  initial={{ scale: 0, opacity: 0 }}
+  animate={{
+    scale: avatarScale,
+    opacity: 1,
+    x: avatarPositionX,
+    y: avatarPositionY,
+    rotateY: section === 1 ? Math.PI / 4 : 0,
+    rotateX: section === 1 ? 0.6 : 0,
+  }}
+  transition={{ delay: 0.6, type: "spring", stiffness: 120 }}
+>
+  <Avatar animation={section === 0 ? "Floating" : "Hello"} />
+</motion.group>
             <motion.group 
                 initial={{scale: 0.2, opacity:0}}
                 animate={{scale:1, opacity:1, transitionDelay: 0.6}}
