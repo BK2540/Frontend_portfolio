@@ -9,7 +9,7 @@ import envelope from '../assets/envelope.svg';
 import github from '../assets/github.svg';
 import linkedin from '../assets/linkedin.svg';
 import scroll from '../assets/scroll.png';
-import resume from '../document/nuttida_naulnooch_resume_2026.pdf';
+import resume from '../document/Nuttida-Nualnooch-Resume.pdf';
 import { useRef } from "react";
 
 
@@ -140,13 +140,13 @@ const AboutSection = () => {
 ">
                 <h1 className="head_text uppercase text-2xl md:text-5xl font-semibold">About</h1>
                 <span className="body text-xs md:text-base leading-4 md:leading-8 tracking-wider font-normal text-justify">
-                   Hi, I am a Front-End Developer with 2 years experience building web applications using Javascript and TypeScript.
+                   Hi, I am a Frontend Developer with 2+ years of experience building scalable and high-performance web applications using React.js and Next.js.
                    <br/>
                    <br/>
-                   I am a self-motivated, disciplined, and hardworking individual who enjoys learning and collaborating in team environments.
+                   I am skilled in developing data-driven dashboards, optimizing UI performance, and collaborating with cross-functional teams to deliver user-focused solutions.
                    <br/> 
                    <br/> 
-                   Thank you for taking the time to get to know me and my passion for creating.
+                   I have experience with CI/CD pipelines, Docker, and automated testing, with a strong focus on clean, maintainable code and modern frontend best practices.
                 </span>                
                 
                 <a href={resume} target="_blank" rel="noopener noreferrer">

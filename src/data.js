@@ -1,11 +1,32 @@
 
-import hlay from './assets/hlay_project.png';
-import notepal from "./assets/notepal_project.png"
+
+import notepal from "./assets/notepal_project.png";
+import ugchome from "./assets/ugc-home.png"
 
 export const projectData = [
     
-     {
+  {
         id: 1,
+        name: "You Got Card Shop", 
+        desc: "A full-stack sports trading card e-commerce platform built with Next.js, Prisma, MySQL, Stripe, and Resend. It includes customer shopping flows, authentication, cart and checkout, order tracking, email automation, and an admin dashboard for inventory, orders, customers, analytics, and image management.",
+        skills: [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "Prisma",
+            "MySQL",
+            "Stripe",
+            "Docker",
+            "Cloudinary",
+            "Resend",
+        ],
+        code: "github.com/BK2540/you-got-card-shop.git",
+        url: "yougotcard.nuttida-project.com",
+        image: ugchome,
+    },
+     {
+        id: 2,
         name: "NotePal", 
         desc: "This project is about daily note taking that allow user to add daily to do list , note and also their mood of the day.",
         skills: [
@@ -20,20 +41,21 @@ export const projectData = [
         url: "notepals.vercel.app",
         image: notepal,
     },
-    {
-        id: 2,
-        name: "HLAY", 
-        desc: "HLAY is my personal project for a ceramics shop website which shows the interface for each process from the landing page to the complete purchasing process.",
-        skills: [
-            "React",
-            "NextJS",
-            "Tailwind.CSS",
-            "THREE",
-        ],
-        code: "github.com/BK2540/Hlay_project",
-        url: "hlay-project.vercel.app/",
-        image: hlay,
-    }
+
+    // {
+    //     id: 2,
+    //     name: "HLAY", 
+    //     desc: "HLAY is my personal project for a ceramics shop website which shows the interface for each process from the landing page to the complete purchasing process.",
+    //     skills: [
+    //         "React",
+    //         "NextJS",
+    //         "Tailwind.CSS",
+    //         "THREE",
+    //     ],
+    //     code: "github.com/BK2540/Hlay_project",
+    //     url: "hlay-project.vercel.app/",
+    //     image: hlay,
+    // }
 
     // {
     //     id: 2,

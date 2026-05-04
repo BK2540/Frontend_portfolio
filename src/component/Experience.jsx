@@ -30,32 +30,32 @@ if (section === 0) {
   if (isMobile) {
     avatarPositionX = viewport.width / 2 - 0.8;
     avatarPositionY = -viewport.height / 2 + 1.2;
-    avatarScale = 0.65;
+    avatarScale = 0.75;
   } else if (isTablet) {
     avatarPositionX = viewport.width / 2 - 1.2;
-    avatarPositionY = -viewport.height / 2 + 1.4;
-    avatarScale = 0.9;
+    avatarPositionY = -viewport.height / 2 + 1;
+    avatarScale = 0.85;
   } else {
-    avatarPositionX = viewport.width / 2 - 2.8;
-    avatarPositionY = -4;
+    avatarPositionX = viewport.width / 2 - 3.5;
+    avatarPositionY =  -viewport.height / 2 + 1.4;
     avatarScale = 1.05;
   }
 }
 
 /* ---------- ABOUT ---------- */
 if (section === 1) {
-  const baseY = -viewport.height - viewport.height / 2 + 1.5;
+  const baseY = -viewport.height - viewport.height / 2 + 3.5;
 
   if (isMobile) {
-    avatarPositionX = -viewport.width / 2 + 0.6;
+    avatarPositionX = -viewport.width / 2 + 1;
     avatarPositionY = baseY;
-    avatarScale = 0.7;
+    avatarScale = 0.55;
   } else if (isTablet) {
     avatarPositionX = -viewport.width / 2 + 1.2;
     avatarPositionY = baseY;
     avatarScale = 0.85;
   } else {
-    avatarPositionX = -viewport.width / 2 + 3.2;
+    avatarPositionX = -viewport.width / 2 + 4;
     avatarPositionY = baseY;
     avatarScale = 1.05;
   }
